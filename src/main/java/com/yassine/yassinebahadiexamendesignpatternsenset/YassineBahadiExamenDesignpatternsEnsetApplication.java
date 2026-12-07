@@ -8,6 +8,7 @@ public class YassineBahadiExamenDesignpatternsEnsetApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(YassineBahadiExamenDesignpatternsEnsetApplication.class, args);
+
     }
 
 }
