@@ -1,10 +1,12 @@
 package com.yassine.yassinebahadiexamendesignpatternsenset.model;
 
+import com.yassine.yassinebahadiexamendesignpatternsenset.observer.Observateur;
 import com.yassine.yassinebahadiexamendesignpatternsenset.state.EtatExpedition;
 import com.yassine.yassinebahadiexamendesignpatternsenset.state.Preparation;
 
 import java.util.ArrayList;
 import java.util.List;
+
 
 /**
  * @author pc
@@ -14,6 +16,8 @@ public class Expedition {
     private Colis colis;
     private List<Troncon> itineraire = new ArrayList<Troncon>();
     private EtatExpedition etat = new Preparation();
+
+    private List<Observateur> observateurs = new ArrayList<Observateur>();
 
     public Expedition(Colis colis) {
         this.colis = colis;
@@ -61,15 +65,16 @@ public class Expedition {
 
     public void expedier() {
         if (!itineraireValide()) {
-            throw new IllegalStateException(
-                    "Impossible : itinéraire invalide");
+            throw new IllegalStateException("Itinéraire invalide");
         }
 
         etat = etat.expedier();
+        notifierObservateurs();
     }
 
     public void confirmerLivraison() {
         etat = etat.confirmerLivraison();
+        notifierObservateurs();
     }
 
     public String getEtat() {
@@ -83,4 +88,19 @@ public class Expedition {
     public List<Troncon> getItineraire() {
         return itineraire;
     }
+
+    public void ajouterObservateur(Observateur observateur) {
+        observateurs.add(observateur);
+    }
+
+    public void supprimerObservateur(Observateur observateur) {
+        observateurs.remove(observateur);
+    }
+
+    private void notifierObservateurs() {
+        for (Observateur observateur : observateurs) {
+            observateur.notifier(etat.getNom());
+        }
+    }
+
 }

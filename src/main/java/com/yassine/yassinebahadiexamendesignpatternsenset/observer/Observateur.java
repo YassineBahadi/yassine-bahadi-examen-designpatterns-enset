@@ -3,5 +3,6 @@ package com.yassine.yassinebahadiexamendesignpatternsenset.observer;
 /**
  * @author pc
  **/
-public class Observateur {
+public interface Observateur {
+    void notifier(String etat);
 }
