@@ -3,5 +3,6 @@ package com.yassine.yassinebahadiexamendesignpatternsenset.strategy;
 /**
  * @author pc
  **/
-public class Tarification {
+public interface Tarification {
+    double calculer(double poids, double distance);
 }
