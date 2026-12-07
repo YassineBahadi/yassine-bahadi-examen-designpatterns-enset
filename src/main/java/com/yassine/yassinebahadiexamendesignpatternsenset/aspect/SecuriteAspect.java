@@ -11,21 +11,21 @@ import org.springframework.stereotype.Component;
 /**
  * @author pc
  **/
-@Aspect
-@Component
-@Order(2)
-public class SecuriteAspect {
-
-    @Around("execution(* com.yassine.yassinebahadiexamendesignpatternsenset.model.Expedition.expedier(..)) || " +
-            "execution(* com.yassine.yassinebahadiexamendesignpatternsenset.model.Expedition.confirmerLivraison(..))")
-    public Object verifierAcces(ProceedingJoinPoint joinPoint)
-            throws Throwable {
-
-        if (UtilisateurCourant.getRole() != Role.AGENT) {
-            throw new SecurityException(
-                    "Accès refusé : rôle AGENT requis");
-        }
-
-        return joinPoint.proceed();
-    }
-}
+//@Aspect
+//@Component
+//@Order(2)
+//public class SecuriteAspect {
+//
+//    @Around("execution(* com.yassine.yassinebahadiexamendesignpatternsenset.model.Expedition.expedier(..)) || " +
+//            "execution(* com.yassine.yassinebahadiexamendesignpatternsenset.model.Expedition.confirmerLivraison(..))")
+//    public Object verifierAcces(ProceedingJoinPoint joinPoint)
+//            throws Throwable {
+//
+//        if (UtilisateurCourant.getRole() != Role.AGENT) {
+//            throw new SecurityException(
+//                    "Accès refusé : rôle AGENT requis");
+//        }
+//
+//        return joinPoint.proceed();
+//    }
+//}

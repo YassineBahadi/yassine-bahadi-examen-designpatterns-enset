@@ -1,5 +1,7 @@
 package com.yassine.yassinebahadiexamendesignpatternsenset;
 
+import com.yassine.yassinebahadiexamendesignpatternsenset.javafx.MainApp;
+import javafx.application.Application;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -18,10 +20,15 @@ public class YassineBahadiExamenDesignpatternsEnsetApplication
         implements CommandLineRunner {
 
     public static void main(String[] args) {
+
+        // Démarrage de Spring Boot
         SpringApplication.run(
                 YassineBahadiExamenDesignpatternsEnsetApplication.class,
                 args
         );
+
+        // Démarrage de JavaFX
+        Application.launch(MainApp.class, args);
     }
 
     @Override
@@ -56,7 +63,7 @@ public class YassineBahadiExamenDesignpatternsEnsetApplication
         expedition.ajouterTroncon(t1);
         expedition.ajouterTroncon(t2);
 
-        // Test du pattern Observer
+        // Pattern Observer
         expedition.ajouterObservateur(new TableauDeBord());
         expedition.ajouterObservateur(new ServiceClient());
 
