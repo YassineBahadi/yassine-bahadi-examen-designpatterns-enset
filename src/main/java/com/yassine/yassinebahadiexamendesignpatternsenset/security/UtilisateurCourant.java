@@ -5,18 +5,17 @@ package com.yassine.yassinebahadiexamendesignpatternsenset.security;
  **/
 public class UtilisateurCourant {
 
-    private static final ThreadLocal<Role> role =
-            new ThreadLocal<>();
+    private static Role role;
 
     public static void connecter(Role nouveauRole) {
-        role.set(nouveauRole);
+        role = nouveauRole;
     }
 
     public static Role getRole() {
-        return role.get();
+        return role;
     }
 
     public static void deconnecter() {
-        role.remove();
+        role = null;
     }
 }

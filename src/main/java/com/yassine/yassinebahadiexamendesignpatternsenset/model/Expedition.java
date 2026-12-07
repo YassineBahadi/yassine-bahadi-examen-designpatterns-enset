@@ -1,8 +1,14 @@
 package com.yassine.yassinebahadiexamendesignpatternsenset.model;
 
 import com.yassine.yassinebahadiexamendesignpatternsenset.observer.Observateur;
+import com.yassine.yassinebahadiexamendesignpatternsenset.security.Role;
+import com.yassine.yassinebahadiexamendesignpatternsenset.security.UtilisateurCourant;
 import com.yassine.yassinebahadiexamendesignpatternsenset.state.EtatExpedition;
 import com.yassine.yassinebahadiexamendesignpatternsenset.state.Preparation;
+import org.springframework.beans.factory.config.ConfigurableBeanFactory;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +17,8 @@ import java.util.List;
 /**
  * @author pc
  **/
+@Component
+@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
 public class Expedition {
 
     private Colis colis;
@@ -64,12 +72,21 @@ public class Expedition {
     }
 
     public void expedier() {
+
         if (!itineraireValide()) {
-            throw new IllegalStateException("Itinéraire invalide");
+            throw new IllegalStateException(
+                    "Impossible : itinéraire invalide");
         }
 
+        // Vérification des droits
+        if (UtilisateurCourant.getRole() != Role.AGENT) {
+            throw new SecurityException(
+                    "Seul un AGENT peut expédier un colis");
+        }
+
+        // Changement d'état uniquement si autorisé
         etat = etat.expedier();
-        notifierObservateurs();
+
     }
 
     public void confirmerLivraison() {
